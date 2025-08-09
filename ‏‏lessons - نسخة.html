@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>دروس الرياضيات</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      direction: rtl;
+      background-color: #f5f7fa;
+      margin: 0;
+      padding: 20px;
+    }
+    header {
+      background-color: #1e90ff;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    section.lesson {
+      background-color: white;
+      margin: 15px 0;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+    }
+    button.details-btn {
+      background-color: #1e90ff;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    div.details {
+      margin-top: 10px;
+      display: none;
+      background-color: #e0f0ff;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    button.logout-btn {
+      background-color: #ff4d4d;
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>دروس الرياضيات</h1>
+    <button class="logout-btn" id="logout-btn">تسجيل الخروج</button>
+  </header>
+
+  <section class="lesson">
+    <h2>الجبر</h2>
+    <p>في هذا الدرس نتعلم أساسيات الجبر مثل المتغيرات والمعادلات.</p>
+    <button class="details-btn">عرض التفاصيل</button>
+    <div class="details">
+      <p>الجبر هو فرع من الرياضيات يهتم بدراسة العلاقات بين المتغيرات والمعادلات. سنتعلم كيف نحل المعادلات الخطية وكيف نستخدم الصيغ الجبرية.</p>
+    </div>
+  </section>
+
+  <section class="lesson">
+    <h2>الهندسة</h2>
+    <p>شرح مبسط للمثلثات والزوايا والمساحات.</p>
+    <button class="details-btn">عرض التفاصيل</button>
+    <div class="details">
+      <p>الهندسة تدرس الأشكال والمساحات والزوايا. سنتعرف على أنواع المثلثات وكيف نحسب المساحات.</p>
+    </div>
+  </section>
+
+  <section class="lesson">
+    <h2>الإحصاء</h2>
+    <p>مقدمة عن البيانات، المتوسط، الوسيط، والانحراف المعياري.</p>
+    <button class="details-btn">عرض التفاصيل</button>
+    <div class="details">
+      <p>الإحصاء يعالج جمع وتحليل البيانات. سنتعلم كيف نحسب المتوسط والوسيط وكيف نفهم التشتت من خلال الانحراف المعياري.</p>
+    </div>
+  </section>
+
+  <script>
+    // حماية الصفحة - إذا المستخدم مش مسجل دخول يرجع للصفحة الرئيسية
+    if (localStorage.getItem('loggedIn') !== 'true') {
+      window.location.href = 'login.html';
+    }
+
+    const buttons = document.querySelectorAll('.details-btn');
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const detailsDiv = button.nextElementSibling;
+        if (detailsDiv.style.display === 'block') {
+          detailsDiv.style.display = 'none';
+          button.textContent = 'عرض التفاصيل';
+        } else {
+          detailsDiv.style.display = 'block';
+          button.textContent = 'إخفاء التفاصيل';
+        }
+      });
+    });
+
+    // زر تسجيل الخروج
+    const logoutBtn = document.getElementById('logout-btn');
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('loggedIn');
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

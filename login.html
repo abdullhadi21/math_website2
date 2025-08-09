@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تسجيل الدخول</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      direction: rtl;
+      background-color: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .login-container {
+      background-color: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 300px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #1e90ff;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #1e90ff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #1c86ee;
+    }
+    .error-msg {
+      color: red;
+      margin-bottom: 15px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>تسجيل الدخول</h2>
+    <div class="error-msg" id="error-msg">اسم المستخدم أو كلمة المرور غير صحيحة</div>
+    <form id="login-form">
+      <label for="username">اسم المستخدم</label>
+      <input type="text" id="username" name="username" placeholder="أدخل اسم المستخدم" />
+      
+      <label for="password">كلمة المرور</label>
+      <input type="password" id="password" name="password" placeholder="أدخل كلمة المرور" />
+      
+      <button type="submit">دخول</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const errorMsg = document.getElementById('error-msg');
+    errorMsg.style.display = 'none';
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const username = form.username.value.trim();
+      const password = form.password.value;
+
+      if (!username || !password) {
+        errorMsg.textContent = 'الرجاء ملء جميع الحقول';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      const storedUser = JSON.parse(localStorage.getItem('user'));
+
+      if (storedUser && storedUser.username === username && storedUser.password === password) {
+        errorMsg.style.display = 'none';
+        // تخزين حالة تسجيل الدخول (بسيطة)
+        localStorage.setItem('loggedIn', 'true');
+        // الانتقال إلى صفحة الدروس
+        window.location.href = 'lessons.html';
+      } else {
+        errorMsg.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+        errorMsg.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
